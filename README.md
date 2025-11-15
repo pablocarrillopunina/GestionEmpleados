@@ -94,4 +94,4 @@ La aplicación está desarrollada en Java utilizando Swing para la interfaz grá
 
 ## Autor
 
-- **Pablo Clueless**
+- **Pablo Carrillo**-
