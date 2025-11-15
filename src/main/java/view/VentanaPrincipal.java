@@ -3,8 +3,16 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * La clase `VentanaPrincipal` es la ventana principal de la aplicación de gestión de empleados.
+ * Proporciona acceso a las interfaces de gestión de empleados, departamentos y empresas.
+ */
 public class VentanaPrincipal extends JFrame {
 
+    /**
+     * Constructor de la clase `VentanaPrincipal`.
+     * Inicializa la ventana principal, sus componentes y los listeners de eventos.
+     */
     public VentanaPrincipal() {
 
         setTitle("Gestión de Empleados - Swing MVC");
@@ -42,6 +50,12 @@ public class VentanaPrincipal extends JFrame {
     // ======================================================
     //   BOTÓN PROFESIONAL MODO OSCURO - ESTILO MODERNO
     // ======================================================
+    /**
+     * Crea un botón con un estilo oscuro y moderno.
+     *
+     * @param texto El texto que se mostrará en el botón.
+     * @return Un objeto `JButton` con el estilo aplicado.
+     */
     private JButton crearBotonOscuro(String texto) {
 
         JButton btn = new JButton(texto);

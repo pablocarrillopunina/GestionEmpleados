@@ -10,6 +10,11 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.ArrayList;
 
+/**
+ * La clase `EmpleadoView` representa la interfaz gráfica de usuario para la gestión de empleados.
+ * Permite realizar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) sobre los empleados
+ * interactuando con `EmpleadoController` y `DepartamentoController`.
+ */
 public class EmpleadoView extends JFrame {
 
     private EmpleadoController empleadoController = new EmpleadoController();
@@ -21,6 +26,10 @@ public class EmpleadoView extends JFrame {
     private JTable tabla;
     private DefaultTableModel modeloTabla;
 
+    /**
+     * Constructor de la clase `EmpleadoView`.
+     * Inicializa la interfaz gráfica, los componentes y los listeners de eventos.
+     */
     public EmpleadoView() {
 
         setTitle("Gestión de Empleados");
@@ -201,6 +210,11 @@ public class EmpleadoView extends JFrame {
     // MÉTODOS DE APOYO
     // ================================================================
 
+    /**
+     * Valida que los campos de texto obligatorios no estén vacíos.
+     *
+     * @return `true` si todos los campos obligatorios tienen contenido, `false` en caso contrario.
+     */
     private boolean validarCampos() {
 
         if (txtDni.getText().trim().isEmpty() ||
@@ -220,6 +234,10 @@ public class EmpleadoView extends JFrame {
         return true;
     }
 
+    /**
+     * Carga los departamentos existentes en el `JComboBox` de departamentos.
+     * Obtiene los departamentos del `DepartamentoController` y los añade al combo.
+     */
     private void cargarDepartamentos() {
         comboDepartamento.removeAllItems();
 
@@ -230,6 +248,10 @@ public class EmpleadoView extends JFrame {
         }
     }
 
+    /**
+     * Lista todos los empleados en la tabla.
+     * Obtiene los empleados del `EmpleadoController` y actualiza el modelo de la tabla.
+     */
     private void listar() {
         modeloTabla.setRowCount(0);
         ArrayList<Empleado> empleados = empleadoController.listarEmpleados();
@@ -247,6 +269,9 @@ public class EmpleadoView extends JFrame {
         }
     }
 
+    /**
+     * Limpia los campos de texto del formulario.
+     */
     private void limpiarCampos() {
         txtDni.setText("");
         txtNombre.setText("");

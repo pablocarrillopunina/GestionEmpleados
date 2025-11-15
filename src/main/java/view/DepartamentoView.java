@@ -10,6 +10,11 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.ArrayList;
 
+/**
+ * La clase `DepartamentoView` representa la interfaz gráfica de usuario para la gestión de departamentos.
+ * Permite realizar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) sobre los departamentos
+ * interactuando con `DepartamentoController` y `EmpresaController`.
+ */
 public class DepartamentoView extends JFrame {
 
     private DepartamentoController departamentoController = new DepartamentoController();
@@ -21,6 +26,10 @@ public class DepartamentoView extends JFrame {
     private JTable tabla;
     private DefaultTableModel modeloTabla;
 
+    /**
+     * Constructor de la clase `DepartamentoView`.
+     * Inicializa la interfaz gráfica, los componentes y los listeners de eventos.
+     */
     public DepartamentoView() {
 
         setTitle("Gestión de Departamentos");
@@ -172,6 +181,11 @@ public class DepartamentoView extends JFrame {
     // MÉTODOS AUXILIARES
     // ================================
 
+    /**
+     * Valida que los campos de texto obligatorios no estén vacíos.
+     *
+     * @return `true` si todos los campos obligatorios tienen contenido, `false` en caso contrario.
+     */
     private boolean validarCampos() {
         if (txtId.getText().trim().isEmpty() ||
                 txtNombre.getText().trim().isEmpty() ||
@@ -186,6 +200,10 @@ public class DepartamentoView extends JFrame {
         return true;
     }
 
+    /**
+     * Carga las empresas existentes en el `JComboBox` de empresas.
+     * Obtiene las empresas del `EmpresaController` y las añade al combo.
+     */
     private void cargarEmpresas() {
         comboEmpresa.removeAllItems();
         ArrayList<Empresa> empresas = empresaController.listarEmpresas();
@@ -195,6 +213,10 @@ public class DepartamentoView extends JFrame {
         }
     }
 
+    /**
+     * Lista todos los departamentos en la tabla.
+     * Obtiene los departamentos del `DepartamentoController` y actualiza el modelo de la tabla.
+     */
     private void listar() {
         modeloTabla.setRowCount(0);
 
@@ -210,6 +232,9 @@ public class DepartamentoView extends JFrame {
         }
     }
 
+    /**
+     * Limpia los campos de texto del formulario.
+     */
     private void limpiarCampos() {
         txtId.setText("");
         txtNombre.setText("");

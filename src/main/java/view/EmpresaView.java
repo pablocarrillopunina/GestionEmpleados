@@ -8,6 +8,11 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.ArrayList;
 
+/**
+ * La clase `EmpresaView` representa la interfaz gráfica de usuario para la gestión de empresas.
+ * Permite realizar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) sobre las empresas
+ * interactuando con `EmpresaController`.
+ */
 public class EmpresaView extends JFrame {
 
     private EmpresaController empresaController = new EmpresaController();
@@ -17,6 +22,10 @@ public class EmpresaView extends JFrame {
     private JTable tabla;
     private DefaultTableModel modeloTabla;
 
+    /**
+     * Constructor de la clase `EmpresaView`.
+     * Inicializa la interfaz gráfica, los componentes y los listeners de eventos.
+     */
     public EmpresaView() {
 
         setTitle("Gestión de Empresas");
@@ -182,6 +191,11 @@ public class EmpresaView extends JFrame {
     // MÉTODOS AUXILIARES
     // ============================
 
+    /**
+     * Valida que los campos de texto obligatorios no estén vacíos.
+     *
+     * @return `true` si todos los campos obligatorios tienen contenido, `false` en caso contrario.
+     */
     private boolean validarCampos() {
         if (txtCif.getText().trim().isEmpty() ||
                 txtNombre.getText().trim().isEmpty()) {
@@ -195,6 +209,10 @@ public class EmpresaView extends JFrame {
         return true;
     }
 
+    /**
+     * Lista todas las empresas en la tabla.
+     * Obtiene las empresas del `EmpresaController` y actualiza el modelo de la tabla.
+     */
     private void listar() {
         modeloTabla.setRowCount(0);
 
@@ -208,6 +226,9 @@ public class EmpresaView extends JFrame {
         }
     }
 
+    /**
+     * Limpia los campos de texto del formulario.
+     */
     private void limpiarCampos() {
         txtCif.setText("");
         txtNombre.setText("");
